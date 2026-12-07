@@ -67,7 +67,7 @@ const HeroSection = () => {
       yellowPath.style.strokeDasharray = yellowPathLength.toString();
       yellowPath.style.strokeDashoffset = yellowPathLength.toString();
 
-      yellowPath.setAttribute("stroke", "#fff800");
+        yellowPath.setAttribute("stroke", "var(--brand-yellow)");
       yellowPath.setAttribute("fill", "none");
 
       setTimeout(() => {
@@ -75,7 +75,7 @@ const HeroSection = () => {
         yellowPath.style.strokeDashoffset = "0";
 
         setTimeout(() => {
-          yellowPath.setAttribute("fill", "#ffffff");
+yellowPath.setAttribute("fill", "var(--neutral-white)");
         }, 1000);
       }, 50);
     }
@@ -131,8 +131,7 @@ const HeroSection = () => {
                 ref={yellowPathRef}
                 d="M 225 42 L 195 112 L 143 169 L 171 186 L 125 219 L 139 248 L 117 255 L 157 308 L 197 251 L 169 248 L 155 225 L 212 185 L 178 164 L 209 132 Z"
                 fill="none"
-                stroke="#fff800"
-                strokeWidth="2"
+stroke="var(--brand-yellow)"                strokeWidth="2"
                 strokeLinecap="round"
                 strokeLinejoin="round"
                 className="arrow yellow"

@@ -20,8 +20,12 @@ const LightningOverlay = () => {
       public endY: number,
       public forkLevel = 0
     ) {
-      this.color = Math.random() > 0.5 ? "#00faff" : "#fff800";
-      this.generatePoints();
+const palette = getComputedStyle(document.documentElement);
+
+this.color =
+  Math.random() > 0.5
+    ? palette.getPropertyValue("--brand-teal").trim()
+    : palette.getPropertyValue("--brand-yellow").trim();      this.generatePoints();
 
       if (forkLevel === 0 && Math.random() < 0.3) {
         const numForks = Math.floor(Math.random() * 2);

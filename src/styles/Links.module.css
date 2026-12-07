@@ -1,7 +1,6 @@
 .linksSection {
   opacity: 0;
   transition: opacity 1s ease;
-  padding-top: 0;
   margin-top: 0;
   display: flex;
   flex-direction: column;
@@ -23,19 +22,45 @@
   overflow-x: hidden;
 }
 
+/* ==============================
+   LINK BUTTONS
+================================= */
+
 .link {
-  background-color: white;
-  padding: 12px 24px;
+  background-color: var(--neutral-white);
   width: 100%;
-  border: 2px solid #fff800;
-  border-radius: 0px;
+  border: 2px solid var(--brand-yellow);
+  border-radius: 0;
   box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+
   text-align: center;
+  font-family: var(--font-body);
   font-size: 1.2rem;
+  font-weight: 500;
+
   opacity: 0;
   transform: translateY(50px);
-  transition: transform 1s ease, opacity 1s ease;
+
+  transition:
+    transform 1s ease,
+    opacity 1s ease,
+    background-color 0.25s ease;
+
+  cursor: pointer;
 }
+
+.link a {
+  display: block;
+  width: 100%;
+  padding: 12px 24px;
+  color: var(--deep-black);
+  text-decoration: none;
+  cursor: pointer;
+}
+
+/* ==============================
+   ENTRANCE ANIMATIONS
+================================= */
 
 .link.left {
   transform: translateX(-50px);
@@ -50,14 +75,41 @@
   transform: translateY(0) translateX(0);
 }
 
-.link:hover {
-  background-color: #B0BEC5;
+/* ==============================
+   HOVER EFFECT
+================================= */
+
+.link:hover,
+.link:focus-within {
+  background-color: var(--brand-yellow);
   cursor: pointer;
 }
 
+/* ==============================
+   MOBILE
+================================= */
+
 @media (max-width: 768px) {
   .link {
-    padding: 8px 16px;
     font-size: 1rem;
+  }
+
+  .link a {
+    padding: 8px 16px;
+  }
+}
+
+/* ==============================
+   ACCESSIBILITY
+================================= */
+
+@media (prefers-reduced-motion: reduce) {
+  .linksSection,
+  .link,
+  .link.left,
+  .link.right {
+    opacity: 1;
+    transform: none;
+    transition: none;
   }
 }
